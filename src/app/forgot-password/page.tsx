@@ -41,7 +41,7 @@ export default function ForgotPasswordPage() {
     // confirmation had. Like signup's emailRedirectTo this is really just a
     // fallback — the recovery email template builds its own link.
     const { error } = await supabase.auth.resetPasswordForEmail(values.email, {
-      redirectTo: `${window.location.origin}/auth/confirm?next=/profile`,
+      redirectTo: `${window.location.origin}/auth/confirm?next=/reset-password`,
     });
 
     if (error) {
