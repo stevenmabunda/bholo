@@ -37,7 +37,9 @@ export async function GET(request: Request) {
       // A recovery link is a returning user by definition, so this resolves
       // to `next` for them — the account-age check inside handles it rather
       // than this route needing to special-case the type.
-      const destination = await destinationAfterAuth(supabase, data.user, next);
+      const destination = type === 'recovery'
+        ? '/reset-password'
+        : await destinationAfterAuth(supabase, data.user, next);
       return NextResponse.redirect(`${origin}${destination}`);
     }
 
